@@ -1,0 +1,25 @@
+{
+  "id": "server-backup",
+  "role": "server",
+  "storageClass": "storage-constrained",
+  "os": {
+    "linux": "Ubuntu Server 26.04 LTS"
+  },
+  "cpu": {
+    "cores": 4,
+    "threads": 4
+  },
+  "ramTier": "<16",
+  "gpu": "discrete",
+  "gpuVendor": "nvidia",
+  "disks": {
+    "ssd": 0
+  },
+  "capabilities": {
+    "docker": false,
+    "wsl": false,
+    "gpuCompute": false,
+    "alwaysOn": true
+  },
+  "notes": "Headless second server: backup repository, CI runner, local forge, package and build caches, batched agent sessions. Planned always-on; OS not yet installed and no internal disk fitted."
+}
