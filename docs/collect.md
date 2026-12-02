@@ -73,6 +73,15 @@ falling back to the free space on the current filesystem.
 4. Run `just verify`. It validates every record, checks the README is current,
    and runs the fixtures.
 
+## Client devices
+
+Neither collector covers a media player or appliance that does not run a general
+operating system. Record it by hand with `role: "client"`, an `os.android`
+string such as `Google TV`, the hardware buckets from its published
+specification, and `count` for identical units. The collectors still reject
+`client`, because they only run on machines they can inspect. Keep room names,
+addresses, serials and MACs out of the record.
+
 ## Storage class
 
 The storage classes are `storage-ample` and `storage-constrained`. The rule is
