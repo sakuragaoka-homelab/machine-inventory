@@ -4,13 +4,13 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
 export const ENUMS = Object.freeze({
-  role: Object.freeze(["workstation", "server", "runner"]),
+  role: Object.freeze(["workstation", "server", "runner", "client"]),
   storageClass: Object.freeze(["storage-ample", "storage-constrained"]),
   ramTier: Object.freeze(["<16", "16-31", "32-63", "64-127", "128+"]),
   vramTier: Object.freeze(["<8", "8-11", "12-15", "16-23", "24-47", "48+"]),
   gpu: Object.freeze(["none", "integrated", "discrete"]),
   gpuVendor: Object.freeze(["nvidia", "amd", "intel"]),
-  osKey: Object.freeze(["windows", "linux", "wsl", "macos"]),
+  osKey: Object.freeze(["windows", "linux", "wsl", "macos", "android"]),
   capability: Object.freeze([
     "docker",
     "wsl",
@@ -50,6 +50,7 @@ const ALLOWED_FIELDS = new Set([
   ...REQUIRED_FIELDS,
   "gpuVendor",
   "vramTier",
+  "count",
   "notes",
 ]);
 
@@ -258,6 +259,10 @@ export function validateRecord(record) {
   if ("disks" in record) errors.push(...validateDisks(record.disks));
   if ("capabilities" in record)
     errors.push(...validateCapabilities(record.capabilities));
+  if ("count" in record) {
+    if (!Number.isInteger(record.count) || record.count < 1)
+      errors.push("count must be a positive integer");
+  }
   if ("notes" in record && typeof record.notes !== "string")
     errors.push("notes must be a string");
   return errors;
@@ -357,15 +362,15 @@ function localInferenceCell(capabilities) {
 // The Markdown table body for the README, sorted by machine id.
 export function renderTable(records) {
   const lines = [
-    "| Machine | Role | Storage | OS | CPU | RAM | GPU | Disks | Always on | Local inference |",
-    "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |",
+    "| Machine | Count | Role | Storage | OS | CPU | RAM | GPU | Disks | Always on | Local inference |",
+    "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |",
   ];
   const rows = [...records].sort((a, b) =>
     a.record.id.localeCompare(b.record.id),
   );
   for (const { record } of rows) {
     lines.push(
-      `| ${escapeCell(record.id)} | ${escapeCell(record.role)} | ${escapeCell(record.storageClass)} | ` +
+      `| ${escapeCell(record.id)} | ${record.count ?? 1} | ${escapeCell(record.role)} | ${escapeCell(record.storageClass)} | ` +
         `${escapeCell(osCell(record.os))} | ${record.cpu.cores}c/${record.cpu.threads}t | ` +
         `${escapeCell(record.ramTier)} | ${escapeCell(record.gpu)} | ${escapeCell(disksCell(record.disks))} | ` +
         `${record.capabilities.alwaysOn ? "yes" : "no"} | ${escapeCell(localInferenceCell(record.capabilities))} |`,

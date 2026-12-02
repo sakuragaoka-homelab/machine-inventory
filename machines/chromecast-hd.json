@@ -1,0 +1,25 @@
+{
+  "id": "chromecast-hd",
+  "role": "client",
+  "count": 3,
+  "storageClass": "storage-constrained",
+  "os": {
+    "android": "Google TV"
+  },
+  "cpu": {
+    "cores": 4,
+    "threads": 4
+  },
+  "ramTier": "<16",
+  "gpu": "integrated",
+  "disks": {
+    "other": 1
+  },
+  "capabilities": {
+    "docker": false,
+    "wsl": false,
+    "gpuCompute": false,
+    "alwaysOn": true
+  },
+  "notes": "Cast and Google TV media clients, managed through Home Assistant."
+}

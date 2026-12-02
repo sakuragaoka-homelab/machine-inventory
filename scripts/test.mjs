@@ -84,6 +84,41 @@ check("an unknown role is rejected", () => {
   );
 });
 
+check("a client record with a count passes", () => {
+  assert.deepEqual(
+    allErrors({
+      ...base,
+      id: "cast-client",
+      role: "client",
+      count: 3,
+      os: { android: "Google TV" },
+    }),
+    [],
+  );
+});
+
+check("count must be a positive integer", () => {
+  for (const count of [0, -1, 1.5, "3", null]) {
+    const errors = validateRecord({ ...base, count });
+    assert.ok(
+      errors.some((message) => /count/.test(message)),
+      `expected ${count} to be rejected`,
+    );
+  }
+});
+
+check("a client record without count renders as one", () => {
+  const table = renderTable([{ record: { ...base, role: "client" } }]);
+  const row = table.split("\n").find((line) => line.includes("example-node"));
+  assert.equal(row.split("|")[2].trim(), "1");
+});
+
+check("a count renders in the table", () => {
+  const table = renderTable([{ record: { ...base, count: 3 } }]);
+  const row = table.split("\n").find((line) => line.includes("example-node"));
+  assert.equal(row.split("|")[2].trim(), "3");
+});
+
 check("a record missing cpu is rejected once", () => {
   const rest = { ...base };
   delete rest.cpu;
@@ -384,6 +419,15 @@ check("real machine records validate", () => {
     assert.deepEqual(allErrors(record), [], `${name} is invalid`);
   }
   assert.deepEqual(duplicateIdErrors(machines), [], "duplicate machine ids");
+});
+
+check("chromecast-hd records three client devices", () => {
+  const { record } = loadMachines(DIR).find(
+    (machine) => machine.record.id === "chromecast-hd",
+  );
+  assert.equal(record.role, "client");
+  assert.equal(record.count, 3);
+  assert.ok("android" in record.os, "expected an android OS key");
 });
 
 check("desktop-primary records the GPU vendor and VRAM tier", () => {
