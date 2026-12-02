@@ -28,6 +28,7 @@ just verify
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | chromecast-hd | 3 | client | storage-constrained | android Google TV | 4c/4t | <16 | integrated | other 1 | yes | none |
 | desktop-primary | 1 | workstation | storage-ample | windows Windows 11 26H2; wsl Ubuntu 26.04.1 LTS | 24c/32t | 32-63 | discrete | hdd 3, nvme 1 | no | llama.cpp b11529; CUDA 12.4; Qwen3.5-9B UD-Q4_K_XL; 16 GB VRAM; loopback:18080; Pi/llama-local |
+| server-backup | 1 | server | storage-constrained | linux Ubuntu Server 26.04 LTS | 4c/4t | <16 | discrete | ssd 0 | yes | none |
 <!-- machines:end -->
 
 ## Commands
