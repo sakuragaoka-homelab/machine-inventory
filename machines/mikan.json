@@ -1,0 +1,24 @@
+{
+  "id": "mikan",
+  "role": "server",
+  "storageClass": "storage-constrained",
+  "os": {
+    "linux": "Ubuntu Server 26.04 LTS"
+  },
+  "cpu": {
+    "cores": 6,
+    "threads": 8
+  },
+  "ramTier": "16-31",
+  "gpu": "integrated",
+  "disks": {
+    "nvme": 1
+  },
+  "capabilities": {
+    "docker": true,
+    "wsl": false,
+    "gpuCompute": false,
+    "alwaysOn": true
+  },
+  "notes": "Small-form-factor control-plane server: append-only backup custodian, private CI runner, local forge, package and build caches, and T3/agent sessions. Hardware purchased 2026-12-04; OS not installed yet."
+}
