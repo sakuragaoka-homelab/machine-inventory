@@ -21,5 +21,5 @@
     "gpuCompute": false,
     "alwaysOn": true
   },
-  "notes": "Headless second server: backup repository, CI runner, local forge, package and build caches, batched agent sessions. Planned always-on; OS not yet installed and no internal disk fitted."
+  "notes": "Deferred storage node: bulk archive and a second backup copy on native SATA. The control-plane roles (backups, CI, forge, caches, agents) moved to mikan on 2026-11-29. OS not yet installed; no internal disk fitted."
 }
